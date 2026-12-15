@@ -38,7 +38,7 @@ project-foundation preset add mine github:bhoudebert/my-foundation
 project-foundation init --preset mine@1.0.0
 ```
 
-A local checkout also works for trying changes: `--preset ./my-foundation`.
+A tagged local checkout also resolves a released version. See below to test unpublished edits.
 The project records a full snapshot in `.project-foundation.json`, so it does not need access to this repository later.
 
 Install the required skills in the project (preview first, then apply):
@@ -78,11 +78,14 @@ project-foundation preset preview --target .
   or override a generated file in `templates`.
 - **Profiles**: add a `profiles` object when different kinds of projects need different text or skills.
 
-Try every change in a throwaway project before releasing it:
+From the preset root, copy your draft into an untagged directory to test unpublished edits:
 
 ```sh
-project-foundation init --preset ./my-foundation --target /tmp/try-app
-project-foundation skills sync --target /tmp/try-app
+scratch=$(mktemp -d)
+mkdir "$scratch/preset" "$scratch/app"
+cp foundation.json "$scratch/preset/"
+project-foundation init --preset "$scratch/preset" --target "$scratch/app"
+project-foundation skills sync --target "$scratch/app"
 ```
 
 ## Version it
