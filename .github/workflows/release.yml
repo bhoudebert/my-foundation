@@ -1,0 +1,58 @@
+name: Preset
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          repository: bhoudebert/project-foundation
+          ref: cf06e1820d5f8232597c5b13fedfaf5b04a97311 # v0.13.0
+          path: .foundation-cli
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Validate preset and release versions
+        run: |
+          node .foundation-cli/skills/project-foundation/scripts/foundation.mjs preset validate
+          node .foundation-cli/skills/project-foundation/scripts/foundation.mjs preset preview
+          node <<'NODE'
+          const assert = require('node:assert/strict');
+          const version = require('./foundation.json').version;
+          assert.equal(require('./.release-please-manifest.json')['.'], version);
+          assert.equal(require('node:fs').readFileSync('VERSION', 'utf8').trim(), version);
+          NODE
+
+  release:
+    needs: validate
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+    concurrency:
+      group: release-please-main
+      cancel-in-progress: false
+    steps:
+      - uses: googleapis/release-please-action@551209b7dd10cb61b2fbcdce28aa097d1e689759 # v5.0.3
+        with:
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json

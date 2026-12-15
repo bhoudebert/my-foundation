@@ -1,7 +1,15 @@
 {
   "name": "my-foundation",
   "version": "1.0.0",
-  "defaults": {},
+  "defaults": {
+    "agent_opens_prs": true,
+    "skill_in_repo": true,
+    "release_please": true,
+    "no_attribution": true,
+    "nix": false,
+    "spec_driven": false,
+    "default_branch": "main"
+  },
   "instructions": "",
   "templates": {},
   "catalog": {
