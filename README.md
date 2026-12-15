@@ -1,15 +1,18 @@
 # my-foundation
 
 A personal [project-foundation](https://github.com/bhoudebert/project-foundation) preset for my own projects.
-It keeps Foundation's default conventions and adds a self-contained skill catalogue with a small skill policy.
+It sets reusable project preferences and adds a self-contained skill catalogue with a small skill policy.
 
-Tested with project-foundation 0.12.1.
+Tested with project-foundation 0.13.0.
 
 ## What it contains
 
 `foundation.json` is the whole preset:
 
-- `defaults` is empty, so every project gets Foundation's default answers and templates.
+- New projects use `main`, track the Foundation skill, allow agent PRs, enable Release Please
+  and omit attribution trailers. Nix and spec-driven development are opt-in.
+  Override these defaults for individual projects. Visibility, CodeQL, stack and licensing stay project-specific.
+  These defaults apply to this checkout and the next release. Published v1.0.0 has an empty defaults object.
 - `catalog.mode` is `replace`: the preset defines its own catalogue and does not inherit Foundation's built-in one.
   Projects keep working even if Foundation changes or removes its bundled catalogue.
 - Every catalogue entry names a GitHub source, the upstream skill and a full 40-character commit `ref`,
