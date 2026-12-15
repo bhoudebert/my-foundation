@@ -21,7 +21,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           repository: bhoudebert/project-foundation
-          ref: cf06e1820d5f8232597c5b13fedfaf5b04a97311 # v0.13.0
+          ref: 6b72a7f1d587ac67aa75c495a3e5ca16fd566953 # Foundation PR 32
           path: .foundation-cli
           persist-credentials: false
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
