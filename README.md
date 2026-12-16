@@ -3,7 +3,7 @@
 A personal [project-foundation](https://github.com/bhoudebert/project-foundation) preset for my own projects.
 It sets reusable project preferences and adds a self-contained skill catalogue with a small skill policy.
 
-Use a Foundation release that supports `install_foundation` and `license` in presets.
+Use [Foundation v0.15.0](https://github.com/bhoudebert/project-foundation/releases/tag/v0.15.0) or later for `install_foundation` and `license` in presets.
 Foundation 0.14.0 and older reject these fields. On 0.14.0, use `mine@1.1.0` until you upgrade.
 
 ## What it contains
