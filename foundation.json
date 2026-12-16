@@ -4,6 +4,8 @@
   "defaults": {
     "agent_opens_prs": true,
     "skill_in_repo": true,
+    "install_foundation": true,
+    "license": "MIT",
     "release_please": true,
     "no_attribution": true,
     "nix": false,

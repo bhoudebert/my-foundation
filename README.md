@@ -3,7 +3,8 @@
 A personal [project-foundation](https://github.com/bhoudebert/project-foundation) preset for my own projects.
 It sets reusable project preferences and adds a self-contained skill catalogue with a small skill policy.
 
-Tested with project-foundation 0.13.0.
+Use [Foundation v0.15.0](https://github.com/bhoudebert/project-foundation/releases/tag/v0.15.0) or later for `install_foundation` and `license` in presets.
+Foundation 0.14.0 and older reject these fields. On 0.14.0, use `mine@1.1.0` until you upgrade.
 
 ## What it contains
 
@@ -11,7 +12,8 @@ Tested with project-foundation 0.13.0.
 
 - New projects use `main`, track the Foundation skill, allow agent PRs, enable Release Please
   and omit attribution trailers. Nix and spec-driven development are opt-in.
-  Override these defaults for individual projects. Visibility, CodeQL, stack and licensing stay project-specific.
+  Override these defaults for individual projects. New projects default to MIT.
+  Review the license and holder before publishing. Visibility, CodeQL and stack stay project-specific.
   The original v1.0.0 tag has no preset defaults.
 - `catalog.mode` is `replace`: the preset defines its own catalogue and does not inherit Foundation's built-in one.
   Projects keep working even if Foundation changes or removes its bundled catalogue.
@@ -41,12 +43,16 @@ project-foundation init --preset mine
 A tagged local checkout also resolves a released version. See below to test unpublished edits.
 The project records a full snapshot in `.project-foundation.json`, so it does not need access to this repository later.
 
-Install the required skills in the project (preview first, then apply):
+Install the three required skills and the local Foundation copy in the project (preview first, then apply):
 
 ```sh
 project-foundation skills sync --agent claude-code
 project-foundation skills sync --agent claude-code --apply
 ```
+
+The `install_foundation` default adds Foundation to this explicit sync. The first install
+resolves the stable channel. Further syncs preserve the installed revision. Set the project
+answer to false to opt out. The independent `skill_in_repo` setting controls Git tracking.
 
 Skills are copied to `.agents/skills/<id>`, which Codex, Gemini CLI and GitHub Copilot read.
 `--agent claude-code` also adds relative links under `.claude/skills/`. Commit `skills-lock.json` and the skill folders.
