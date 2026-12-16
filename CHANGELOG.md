@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.0](https://github.com/bhoudebert/my-foundation/compare/v1.1.0...v1.2.0) (2026-12-16)
+
+
+### Features
+
+* **preset:** include the local Foundation copy and default to MIT ([#3](https://github.com/bhoudebert/my-foundation/issues/3)) ([728022d](https://github.com/bhoudebert/my-foundation/commit/728022d7525427f3b01dc8053f508e94cc58c006))
+
 ## [1.1.0](https://github.com/bhoudebert/my-foundation/compare/v1.0.0...v1.1.0) (2026-12-15)
 
 
